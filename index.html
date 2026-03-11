@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saman Cosmetics — Care of Beauty</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* HERO */
+    .hero-section {
+      height:100vh; display:flex; align-items:center; justify-content:center;
+      text-align:center; position:relative; overflow:hidden;
+      margin-top:calc(-1 * var(--nav-h));
+    }
+    .hero-video-wrap { position:absolute; inset:0; z-index:0; }
+    .hero-video-wrap img { width:100%; height:100vh; object-fit:cover; }
+    .hero-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(160deg,rgba(15,10,5,0.62) 0%,rgba(30,20,5,0.45) 100%);
+      z-index:1;
+    }
+    .hero-content { position:relative; z-index:2; color:white; max-width:700px; padding:0 2rem; }
+    .hero-tag {
+      display:inline-block;
+      background:rgba(201,168,76,0.2); border:1px solid rgba(201,168,76,0.5);
+      color:var(--gold-light); font-size:0.82rem; font-weight:700;
+      letter-spacing:0.12em; text-transform:uppercase;
+      padding:0.4rem 1.2rem; border-radius:50px; margin-bottom:1.5rem;
+      opacity:0; animation:heroIn 1s ease 0.3s forwards;
+    }
+    .hero-title {
+      font-family:'Comfortaa',cursive;
+      font-size:clamp(2.8rem,8vw,5.5rem); font-weight:700; line-height:1.05;
+      margin-bottom:1.25rem;
+      opacity:0; transform:translateY(40px);
+      animation:heroIn 1s cubic-bezier(0.4,0,0.2,1) 0.55s forwards;
+    }
+    .hero-title em { font-style:normal; color:var(--gold-light); }
+    .hero-sub {
+      font-size:1.1rem; color:rgba(255,255,255,0.78); line-height:1.7; margin-bottom:2.5rem;
+      opacity:0; animation:heroIn 1s ease 0.8s forwards;
+    }
+    .hero-btns {
+      display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;
+      opacity:0; animation:heroIn 1s ease 1s forwards;
+    }
+    .hero-scroll {
+      position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
+      z-index:2; display:flex; flex-direction:column; align-items:center; gap:0.4rem;
+      color:rgba(255,255,255,0.55); font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase;
+      opacity:0; animation:heroIn 1s ease 1.3s forwards;
+    }
+    .scroll-line { width:1px; height:40px; background:rgba(255,255,255,0.35); animation:scrollPulse 2s infinite; }
+    @keyframes scrollPulse { 0%,100%{opacity:.35;height:40px} 50%{opacity:1;height:56px} }
+    @keyframes heroIn { to{opacity:1;transform:none;} }
+
+    /* BESTSELLERS */
+    .bestsellers { padding:6rem 5%; background:var(--white); }
+
+    /* CATEGORIES */
+    .categories-section { padding:2rem 5% 6rem; }
+    .categories-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+    .cat-card { position:relative; height:420px; border-radius:20px; overflow:hidden; cursor:pointer; }
+    .cat-card img { height:100%; transition:transform 0.6s ease; }
+    .cat-card:hover img { transform:scale(1.07); }
+    .cat-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to top,rgba(10,8,2,0.72) 0%,rgba(10,8,2,0.08) 60%);
+      transition:background 0.4s;
+    }
+    .cat-card:hover .cat-overlay { background:linear-gradient(to top,rgba(160,120,48,0.65) 0%,rgba(160,120,48,0.12) 60%); }
+    .cat-content { position:absolute; bottom:2rem; left:2rem; right:2rem; color:white; }
+    .cat-content h3 { font-family:'Comfortaa',cursive; font-size:clamp(1.8rem,4vw,2.8rem); margin-bottom:1rem; }
+    @media(max-width:640px){ .categories-grid{grid-template-columns:1fr;} .cat-card{height:280px;} }
+
+    /* STORY */
+    .story-section { padding:6rem 5%; background:var(--gold-ultra); }
+    .story-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; max-width:1100px; margin:0 auto; }
+    .story-img-wrap { border-radius:20px; overflow:hidden; height:460px; box-shadow:var(--shadow-hover); }
+    .story-img-wrap img { height:100%; }
+    .story-text h2 { font-size:clamp(1.8rem,3.5vw,2.6rem); margin-bottom:1.5rem; }
+    .story-text p { font-size:1rem; line-height:1.85; color:#555; margin-bottom:1.25rem; }
+    @media(max-width:768px){ .story-grid{grid-template-columns:1fr;gap:2rem;} .story-img-wrap{height:260px;} }
+
+    /* PARALLAX */
+    .parallax-section {
+      height:360px;
+      background:url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1400&q=80') center/cover no-repeat fixed;
+      display:flex; align-items:center; justify-content:center; position:relative;
+    }
+    .parallax-overlay { position:absolute; inset:0; background:rgba(140,100,20,0.5); }
+    .parallax-content { position:relative; z-index:1; text-align:center; color:white; }
+    .parallax-content h2 { font-family:'Comfortaa',cursive; font-size:clamp(2rem,5vw,3.5rem); margin-bottom:1rem; }
+
+    /* TESTIMONIALS */
+    .testimonials { padding:6rem 5%; }
+    .testimonials-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+    .testi-card { background:var(--gold-ultra); border:1px solid var(--grey-mid); border-radius:var(--radius); padding:2rem; }
+    .testi-stars { color:var(--gold); font-size:1.1rem; margin-bottom:1rem; }
+    .testi-quote { font-size:0.95rem; line-height:1.75; color:#444; margin-bottom:1.5rem; font-style:italic; }
+    .testi-author { display:flex; align-items:center; gap:0.75rem; }
+    .testi-avatar { width:42px; height:42px; border-radius:50%; overflow:hidden; flex-shrink:0; }
+    .testi-name { font-weight:700; font-size:0.9rem; }
+    .testi-role { font-size:0.8rem; color:var(--grey-text); }
+    @media(max-width:768px){ .testimonials-grid{grid-template-columns:1fr;} }
+    @media(max-width:1000px) and (min-width:769px){ .testimonials-grid{grid-template-columns:1fr 1fr;} }
+
+    /* GOLD DIVIDER */
+    .gold-divider { height:3px; background:linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent); margin:0; }
+  </style>
+</head>
+<body>
+  <script src="cart.js"></script>
+  <script>injectNav('index');</script>
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <div class="hero-video-wrap">
+      <!--<video autoplay muted loop playsinline poster="img-p2.jpg">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+      </video>-->
+      <img src="/bg.jpg" alt="" />
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-tag">✦ Saman's Care of Beauty</span>
+      <h1 class="hero-title">Beauty That <em>Glows</em><br/>From Within</h1>
+      <p class="hero-sub">Trusted formulas. Natural ingredients.<br/>Made for every woman, for every skin type.</p>
+      <div class="hero-btns">
+        <a href="shop.html" class="btn-gold">Shop Now</a>
+        <a href="about.html" class="btn-outline light">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-scroll"><span>Scroll</span><div class="scroll-line"></div></div>
+  </section>
+
+  <div class="gold-divider"></div>
+
+  <!-- BESTSELLERS -->
+  <section class="bestsellers">
+    <div class="section-head reveal fade-left">
+      <h2 class="section-title">Bestsellers</h2>
+      <p class="section-subtitle">Our most-loved products, trusted by thousands of women.</p>
+    </div>
+    <div class="products-grid" id="bestsellers-grid"></div>
+    <div style="text-align:center;margin-top:3rem;">
+      <a href="shop.html" class="btn-outline reveal fade-up">View All Products</a>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories-section">
+    <div class="section-head reveal fade-up">
+      <h2 class="section-title">Shop by Category</h2>
+    </div>
+    <div class="categories-grid">
+      <div class="cat-card reveal fade-left">
+        <img src="img-p4.jpg" alt="Skincare" />
+        <div class="cat-overlay"></div>
+        <div class="cat-content">
+          <h3>Skincare</h3>
+          <a href="skincare.html" class="btn-gold">Browse Skincare</a>
+        </div>
+      </div>
+      <div class="cat-card reveal fade-right">
+        <img src="img-p12.jpg" alt="Makeup" />
+        <div class="cat-overlay"></div>
+        <div class="cat-content">
+          <h3>Makeup</h3>
+          <a href="makeup.html" class="btn-gold">Browse Makeup</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND STORY -->
+  <section class="story-section">
+    <div class="story-grid">
+      <div class="story-img-wrap reveal fade-left">
+        <img src="img-p7.jpg" alt="Our Story" />
+      </div>
+      <div class="story-text reveal fade-right">
+        <h2 class="section-title">Why Women Trust Saman Cosmetics</h2>
+        <p>Saman Cosmetics was built on one belief — every woman deserves beauty products that actually work, without harming her skin.</p>
+        <p>Every formula is carefully crafted from natural ingredients, dermatologically tested, and made for all skin types. From bleach creams to facial kits, each product carries the Saman's promise of quality.</p>
+        <a href="about.html" class="btn-gold">Read Our Story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARALLAX -->
+  <div class="parallax-section">
+    <div class="parallax-overlay"></div>
+    <div class="parallax-content reveal fade-scale">
+      <h2>Care of Beauty — Always.</h2>
+      <a href="shop.html" class="btn-gold">Discover Products</a>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="section-head reveal fade-up" style="text-align:center;">
+      <h2 class="section-title">What Women Are Saying</h2>
+      <p class="section-subtitle" style="margin:0.5rem auto 0;">Real reviews from real customers.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card reveal fade-up" style="animation-delay:0ms">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"The Radiant Glow Urgent Facial gave me a visible glow in one use. I use it before every event now."</p>
+        <div class="testi-author">
+          <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Ayesha" /></div>
+          <div><p class="testi-name">Ayesha M.</p><p class="testi-role">Verified Buyer</p></div>
+        </div>
+      </div>
+      <div class="testi-card reveal fade-up" style="animation-delay:120ms">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"The Hair Remover Lotion is the best I have used. Gentle on skin and works perfectly every time."</p>
+        <div class="testi-author">
+          <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&q=80" alt="Sana" /></div>
+          <div><p class="testi-name">Sana K.</p><p class="testi-role">Verified Buyer</p></div>
+        </div>
+      </div>
+      <div class="testi-card reveal fade-up" style="animation-delay:240ms">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"24K Gold Rice Beauty Cream has transformed my skin. Highly recommend to everyone."</p>
+        <div class="testi-author">
+          <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&q=80" alt="Fatima" /></div>
+          <div><p class="testi-name">Fatima R.</p><p class="testi-role">Verified Buyer</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('bestsellers-grid').innerHTML = PRODUCTS.slice(0,4).map((p,i) => productCard(p,i*100)).join('');
+    injectFooter();
+    initScrollReveal();
+  </script>
+</body>
+</html>

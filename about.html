@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — Saman Cosmetics</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .about-hero {
+      height:440px;
+      background:url('img-p6.jpg') center/cover no-repeat;
+      display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;
+    }
+    .about-hero-overlay { position:absolute; inset:0; background:linear-gradient(160deg,rgba(15,10,2,0.68),rgba(30,20,5,0.52)); }
+    .about-hero-content { position:relative; z-index:1; text-align:center; color:white; padding:0 2rem; }
+    .about-hero-content h1 { font-family:'Comfortaa',cursive; font-size:clamp(2.5rem,7vw,4rem); margin-bottom:1rem; opacity:0; transform:translateY(30px); animation:bannerIn 0.9s ease 0.3s forwards; }
+    .about-hero-content p { font-size:1.1rem; color:rgba(255,255,255,0.78); max-width:500px; line-height:1.7; opacity:0; animation:bannerIn 0.9s ease 0.6s forwards; }
+    .about-section { padding:6rem 5%; max-width:1200px; margin:0 auto; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; margin-bottom:6rem; }
+    .about-grid.reverse { direction:rtl; }
+    .about-grid.reverse > * { direction:ltr; }
+    .about-img { border-radius:20px; overflow:hidden; height:400px; box-shadow:var(--shadow-hover); }
+    .about-img img { height:100%; }
+    .about-text h2 { font-size:clamp(1.5rem,3vw,2.1rem); margin-bottom:1.25rem; }
+    .about-text p { font-size:0.97rem; line-height:1.85; color:#444; margin-bottom:1rem; }
+    .values-section { padding:6rem 5%; background:var(--gold-ultra); text-align:center; }
+    .values-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; margin-top:3rem; }
+    .value-card { background:white; border-radius:var(--radius); padding:2.5rem 1.5rem; box-shadow:var(--shadow); border-top:3px solid var(--gold); }
+    .value-icon { font-size:2.8rem; margin-bottom:1rem; }
+    .value-card h3 { font-family:'Comfortaa',cursive; font-size:1rem; margin-bottom:0.5rem; }
+    .value-card p { font-size:0.88rem; color:var(--grey-text); line-height:1.6; }
+    .stats-section { padding:5rem 5%; background:#1a1510; color:white; }
+    .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2rem; text-align:center; }
+    .stat-num { font-family:'Comfortaa',cursive; font-size:clamp(2rem,4vw,3rem); font-weight:700; color:var(--gold-light); display:block; margin-bottom:0.5rem; }
+    .stat-label { font-size:0.9rem; color:rgba(255,255,255,0.6); }
+    @media(max-width:900px){ .values-grid{grid-template-columns:repeat(2,1fr);} .stats-grid{grid-template-columns:repeat(2,1fr);} }
+    @media(max-width:768px){ .about-grid,.about-grid.reverse{grid-template-columns:1fr;direction:ltr;gap:2rem;} .about-img{height:260px;} }
+    @media(max-width:480px){ .values-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body class="dark-nav">
+  <script src="cart.js"></script>
+  <script>injectNav('about');</script>
+
+  <div class="about-hero">
+    <div class="about-hero-overlay"></div>
+    <div class="about-hero-content">
+      <h1>Our Story</h1>
+      <p>A brand built on trust, nature, and the care of every woman's beauty.</p>
+    </div>
+  </div>
+
+  <div class="about-section">
+    <div class="about-grid">
+      <div class="about-img reveal fade-left"><img src="img-p2.jpg" alt="Our brand"/></div>
+      <div class="about-text reveal fade-right">
+        <h2 class="section-title">The Saman Cosmetics Story</h2>
+        <p>Saman Cosmetics was founded with one simple belief — every woman deserves beauty products that are effective, safe, and affordable. We saw a gap in the market for natural, herbal-based beauty solutions that actually deliver results.</p>
+        <p>From our first product to our growing range today, every formula carries the Saman's promise: honest ingredients, real results, no compromise on quality.</p>
+      </div>
+    </div>
+    <div class="about-grid reverse">
+      <div class="about-img reveal fade-right"><img src="img-p9.jpg" alt="Our products"/></div>
+      <div class="about-text reveal fade-left">
+        <h2 class="section-title">How We Make Things Differently</h2>
+        <p>Every Saman Cosmetics product starts with the ingredient — not the marketing. We identify what your skin needs, then build a formula around the best natural solution available.</p>
+        <p>All our products are dermatologically tested and suitable for all skin types. We believe beauty should be accessible to everyone, which is why quality and affordability always go hand in hand at Saman.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="values-section">
+    <h2 class="section-title reveal fade-up">What We Stand For</h2>
+    <div class="values-grid">
+      <div class="value-card reveal fade-up" style="animation-delay:0ms"><div class="value-icon">🌿</div><h3>Natural Ingredients</h3><p>Herbal and plant-based actives at the heart of every formula.</p></div>
+      <div class="value-card reveal fade-up" style="animation-delay:100ms"><div class="value-icon">🐰</div><h3>Cruelty Free</h3><p>Never tested on animals. Always ethical.</p></div>
+      <div class="value-card reveal fade-up" style="animation-delay:200ms"><div class="value-icon">🧪</div><h3>Dermatologically Tested</h3><p>Every product tested and proven safe for all skin types.</p></div>
+      <div class="value-card reveal fade-up" style="animation-delay:300ms"><div class="value-icon">💛</div><h3>Made with Care</h3><p>Each product crafted with genuine care for your skin and confidence.</p></div>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="reveal fade-up"><span class="stat-num">50,000+</span><p class="stat-label">Happy Customers</p></div>
+      <div class="reveal fade-up" style="animation-delay:100ms"><span class="stat-num">12+</span><p class="stat-label">Products</p></div>
+      <div class="reveal fade-up" style="animation-delay:200ms"><span class="stat-num">100%</span><p class="stat-label">Natural Formulas</p></div>
+      <div class="reveal fade-up" style="animation-delay:300ms"><span class="stat-num">Export</span><p class="stat-label">Quality Certified</p></div>
+    </div>
+  </section>
+
+  <script>injectFooter(); initScrollReveal();</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skincare — Saman Cosmetics</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .skincare-banner {
+      background:linear-gradient(135deg,var(--gold-ultra) 0%,#fef9ec 100%);
+      padding:5rem 5% 3.5rem; text-align:center; position:relative; overflow:hidden;
+    }
+    .banner-tag {
+      display:inline-block; background:rgba(201,168,76,0.15);
+      border:1px solid var(--gold); color:var(--gold-dark);
+      font-size:0.78rem; font-weight:700; letter-spacing:0.12em;
+      text-transform:uppercase; padding:0.35rem 1.1rem;
+      border-radius:50px; margin-bottom:1rem;
+      opacity:0; animation:bannerIn 0.8s ease 0.1s forwards;
+    }
+    .benefits-bar {
+      display:flex; gap:2rem; justify-content:center; flex-wrap:wrap;
+      padding:1.5rem 5%; background:var(--white); border-bottom:1px solid var(--grey-mid);
+    }
+    .benefit-item { display:flex; align-items:center; gap:0.5rem; font-size:0.88rem; font-weight:600; color:var(--charcoal-soft); }
+    .benefit-item span { font-size:1.2rem; }
+    .shop-section { padding:4rem 5%; }
+    .gold-divider { height:3px; background:linear-gradient(90deg,transparent,var(--gold),var(--gold-light),var(--gold),transparent); }
+  </style>
+</head>
+<body class="dark-nav">
+  <script src="cart.js"></script>
+  <script>injectNav('skincare');</script>
+
+  <div class="skincare-banner">
+    <span class="banner-tag">🌿 Natural Skincare</span>
+    <h1 class="page-banner-title">Skincare</h1>
+    <p class="page-banner-sub">Feed your skin with nature's finest ingredients</p>
+  </div>
+  <div class="gold-divider"></div>
+  <div class="benefits-bar">
+    <div class="benefit-item"><span>🌿</span> 100% Natural</div>
+    <div class="benefit-item"><span>🐰</span> Cruelty Free</div>
+    <div class="benefit-item"><span>🧪</span> Dermatologically Tested</div>
+    <div class="benefit-item"><span>✅</span> For All Skin Types</div>
+  </div>
+
+  <section class="shop-section">
+    <div class="section-head reveal fade-up">
+      <h2 class="section-title">All Skincare</h2>
+      <p class="section-subtitle">Facials, bleach creams, masks and more — made to work with your skin.</p>
+    </div>
+    <div class="products-grid" id="skincare-grid"></div>
+  </section>
+
+  <script>
+    document.getElementById('skincare-grid').innerHTML = PRODUCTS.filter(p=>p.category==='skincare').map((p,i)=>productCard(p,i*80)).join('');
+    injectFooter();
+    initScrollReveal();
+  </script>
+</body>
+</html>

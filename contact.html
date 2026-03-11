@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — Saman Cosmetics</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .contact-banner { background:linear-gradient(135deg,var(--gold-ultra),var(--gold-pale)); padding:5rem 5% 3rem; text-align:center; }
+    .contact-section { padding:5rem 5%; max-width:1100px; margin:0 auto; }
+    .contact-layout { display:grid; grid-template-columns:1fr 1.4fr; gap:4rem; align-items:start; }
+    .contact-info h2 { font-family:'Comfortaa',cursive; font-size:clamp(1.5rem,3vw,2rem); margin-bottom:1rem; }
+    .contact-info p { font-size:0.97rem; line-height:1.8; color:#555; margin-bottom:2.5rem; }
+    .contact-detail { display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.5rem; }
+    .contact-icon { width:42px; height:42px; background:var(--gold-ultra); border:1px solid var(--gold-light); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+    .contact-detail-text h4 { font-family:'Comfortaa',cursive; font-size:0.9rem; margin-bottom:0.2rem; }
+    .contact-detail-text p { font-size:0.88rem; color:var(--grey-text); margin:0; }
+    .contact-socials { display:flex; gap:0.75rem; margin-top:2rem; }
+    .contact-social-btn { width:42px; height:42px; background:var(--grey-light); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--charcoal); transition:all 0.2s; }
+    .contact-social-btn:hover { background:var(--gold); color:white; transform:translateY(-3px); }
+    .contact-form-wrap { background:var(--white); border-radius:20px; padding:2.5rem; box-shadow:var(--shadow); border-top:3px solid var(--gold); }
+    .contact-form-wrap h3 { font-family:'Comfortaa',cursive; font-size:1.3rem; margin-bottom:2rem; }
+    .form-group { margin-bottom:1.25rem; }
+    .form-group label { display:block; font-size:0.85rem; font-weight:700; margin-bottom:0.4rem; color:var(--charcoal-soft); }
+    .form-group input,.form-group textarea,.form-group select {
+      width:100%; padding:0.8rem 1.1rem;
+      border:2px solid var(--grey-mid); border-radius:12px;
+      font-family:'Nunito',sans-serif; font-size:0.95rem;
+      color:var(--charcoal); background:var(--white);
+      outline:none; transition:border-color 0.2s, box-shadow 0.2s; resize:none;
+    }
+    .form-group input:focus,.form-group textarea:focus,.form-group select:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,168,76,0.15); }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .submit-btn { width:100%; background:var(--charcoal); color:white; font-family:'Nunito',sans-serif; font-weight:700; font-size:1rem; padding:1rem; border-radius:50px; border:none; cursor:pointer; transition:all 0.25s; margin-top:0.5rem; }
+    .submit-btn:hover { background:var(--gold-dark); transform:translateY(-2px); box-shadow:0 8px 24px rgba(160,120,48,0.3); }
+    .success-msg { display:none; text-align:center; padding:3rem 2rem; }
+    .success-msg.show { display:block; animation:fadeInUp 0.6s ease; }
+    @keyframes fadeInUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:none} }
+    .success-icon { font-size:4rem; margin-bottom:1rem; }
+    .success-msg h3 { font-family:'Comfortaa',cursive; font-size:1.5rem; margin-bottom:0.75rem; }
+    .success-msg p { color:var(--grey-text); }
+    @media(max-width:768px){ .contact-layout{grid-template-columns:1fr;gap:2.5rem;} .form-row{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body class="dark-nav">
+  <script src="cart.js"></script>
+  <script>injectNav('contact');</script>
+
+  <div class="contact-banner">
+    <h1 class="page-banner-title">Contact Us</h1>
+    <p class="page-banner-sub">We'd love to hear from you</p>
+  </div>
+
+  <section class="contact-section">
+    <div class="contact-layout">
+      <div class="contact-info reveal fade-left">
+        <h2>Get in Touch</h2>
+        <p>Have a question about a product? Want to know what's right for your skin? We read every message and reply as soon as possible.</p>
+        <div class="contact-detail">
+          <div class="contact-icon">📧</div>
+          <div class="contact-detail-text"><h4>Email</h4><p>hello@samancosmetics.com</p></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">📱</div>
+          <div class="contact-detail-text"><h4>WhatsApp</h4><p>+92 300 0000000</p></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">📦</div>
+          <div class="contact-detail-text"><h4>Order Enquiries</h4><p>Include your order number for faster help</p></div>
+        </div>
+        <div class="contact-socials">
+          <a href="#" class="contact-social-btn" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" class="contact-social-btn" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="#" class="contact-social-btn" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap reveal fade-right">
+        <div id="form-container">
+          <h3>Send us a message</h3>
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input type="text" id="fname" placeholder="Ayesha"/></div>
+            <div class="form-group"><label>Last Name</label><input type="text" id="lname" placeholder="Khan"/></div>
+          </div>
+          <div class="form-group"><label>Email Address</label><input type="email" id="email" placeholder="ayesha@example.com"/></div>
+          <div class="form-group">
+            <label>Subject</label>
+            <select id="subject">
+              <option value="">Select a topic</option>
+              <option>Product Question</option>
+              <option>Order Issue</option>
+              <option>Returns & Refunds</option>
+              <option>Wholesale Inquiry</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Message</label><textarea id="message" rows="5" placeholder="Tell us what's on your mind..."></textarea></div>
+          <button class="submit-btn" onclick="submitForm()">Send Message →</button>
+        </div>
+        <div class="success-msg" id="success-msg">
+          <div class="success-icon">✨</div>
+          <h3>Message Sent!</h3>
+          <p>Thank you for reaching out. We'll get back to you as soon as possible.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function submitForm() {
+      if(!document.getElementById('fname').value.trim()||!document.getElementById('email').value.trim()||!document.getElementById('message').value.trim()){
+        alert('Please fill in your name, email, and message.'); return;
+      }
+      document.getElementById('form-container').style.display='none';
+      document.getElementById('success-msg').classList.add('show');
+    }
+    injectFooter(); initScrollReveal();
+  </script>
+</body>
+</html>
